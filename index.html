@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vitrine — Design de Interiores & Decoração</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --card: #ffffff;
+      --text: #1c1c1c;
+      --muted: #666666;
+      --pix: #0f766e;
+      --pix-bg: #ecfdf5;
+      --border: #e5e5e0;
+      --accent: #111111;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 24px 16px; }
+
+    header { max-width: 1120px; margin: 0 auto 32px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+    header h1 { font-size: 1.25rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+    header span { font-size: 0.85rem; color: var(--muted); }
+
+    .grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s ease; }
+    .card:hover { transform: translateY(-2px); }
+
+    .thumb { width: 100%; height: 240px; object-fit: cover; background: #eae8e3; }
+    .content { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+
+    .tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
+    .title { font-size: 1.05rem; font-weight: 600; margin-bottom: 12px; line-height: 1.35; }
+
+    .variants { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .variant-btn { border: 1px solid var(--border); background: #fff; padding: 5px 10px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; }
+    .variant-btn.active { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+    .pricing-box { background: #fafaf8; border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 16px; margin-top: auto; }
+    .pix-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+    .pix-price { font-size: 1.35rem; font-weight: 700; color: var(--pix); }
+    .pix-badge { background: var(--pix-bg); color: var(--pix); font-size: 0.75rem; font-weight: 600; padding: 2px 7px; border-radius: 4px; }
+    .card-price { font-size: 0.88rem; color: var(--muted); }
+
+    .actions { display: flex; flex-direction: column; gap: 8px; }
+    .btn { display: block; text-align: center; text-decoration: none; padding: 11px 14px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; transition: opacity 0.2s; }
+    .btn:hover { opacity: 0.9; }
+    .btn-pix { background: var(--pix); color: #fff; }
+    .btn-card { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Studio Curadoria</h1>
+    <span>Ambiente de Testes • Checkout Seguro</span>
+  </header>
+
+  <main class="grid" id="vitrine"></main>
+
+  <script>
+    // BASE DE PRODUTOS: Edite aqui preços, % de Pix, parcelas e links do Mercado Pago
+    const produtos = [
+      {
+        id: 1,
+        categoria: "Organização",
+        nome: "Organizador de Talheres Vivance Classic",
+        precoBase: 289.90,
+        descontoPix: 12, // 12% OFF no Pix só para este item
+        parcelasSemJuros: 6, // Até 6x sem juros
+        variacoes: [
+          {
+            nome: "Cinza Grafite",
+            imagem: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=80",
+            linkPix: "https://mpago.la/SEU-LINK-PIX-1",
+            linkCartao: "https://mpago.la/SEU-LINK-CARTAO-1"
+          },
+          {
+            nome: "Branco Fosco",
+            imagem: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80",
+            linkPix: "https://mpago.la/SEU-LINK-PIX-1B",
+            linkCartao: "https://mpago.la/SEU-LINK-CARTAO-1B"
+          }
+        ]
+      },
+      {
+        id: 2,
+        categoria: "Mobiliário",
+        nome: "Poltrona Minimalista Linho Natural
